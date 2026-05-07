@@ -1,68 +1,68 @@
 # CLAUDE.md
 
-This file provides context for AI assistants (Claude Code and others) working in this repository.
+Este archivo proporciona contexto para asistentes de IA (Claude Code y otros) que trabajen en este repositorio.
 
-## Project Overview
+## Descripción del proyecto
 
-**agentsplace** is a Node.js project currently in initial setup. There is no application code yet — the repository contains scaffolding only. When contributing, establish patterns consistent with the conventions below.
+**agentsplace** es un proyecto Node.js actualmente en fase de configuración inicial. Aún no existe código de aplicación — el repositorio contiene únicamente el andamiaje base. Al contribuir, establece patrones coherentes con las convenciones descritas a continuación.
 
-## Repository Structure
+## Estructura del repositorio
 
 ```
 agentsplace/
 ├── .github/
 │   └── workflows/
-│       └── actions.js.yml   # CI pipeline (Node.js 14/16/18)
-├── .gitignore               # Node.js standard ignores
+│       └── actions.js.yml   # Pipeline de CI (Node.js 14/16/18)
+├── .gitignore               # Ignorados estándar de Node.js
 ├── README.md
-└── CLAUDE.md                # This file
+└── CLAUDE.md                # Este archivo
 ```
 
-As the project grows, expect directories like:
-- `src/` — application source code
-- `tests/` or `__tests__/` — test files
-- `dist/` or `build/` — compiled output (gitignored)
+A medida que el proyecto crezca, se esperan directorios como:
+- `src/` — código fuente de la aplicación
+- `tests/` o `__tests__/` — archivos de pruebas
+- `dist/` o `build/` — salida compilada (ignorada por git)
 
-## Package Manager
+## Gestor de paquetes
 
-Use **npm**. The CI workflow uses `npm ci` for installs. Do not use yarn or pnpm unless explicitly decided.
+Usar **npm**. El flujo de CI usa `npm ci` para las instalaciones. No usar yarn ni pnpm salvo decisión explícita.
 
-- Install deps: `npm install`
-- Clean install (CI): `npm ci`
-- Run tests: `npm test`
-- Build: `npm run build`
+- Instalar dependencias: `npm install`
+- Instalación limpia (CI): `npm ci`
+- Ejecutar pruebas: `npm test`
+- Compilar: `npm run build`
 
 ## CI/CD
 
-GitHub Actions workflow at `.github/workflows/actions.js.yml`:
+Flujo de GitHub Actions en `.github/workflows/actions.js.yml`:
 
-- **Triggers:** push or PR targeting `main`
-- **Node versions tested:** 14.x, 16.x, 18.x (matrix)
-- **Steps:** `npm ci` → `npm run build --if-present` → `npm test`
+- **Disparadores:** push o PR apuntando a `main`
+- **Versiones de Node probadas:** 14.x, 16.x, 18.x (matriz)
+- **Pasos:** `npm ci` → `npm run build --if-present` → `npm test`
 
-All PRs must pass CI before merging. When adding a `package.json`, ensure `npm test` and `npm run build` are defined.
+Todos los PRs deben pasar la CI antes de fusionarse. Al agregar un `package.json`, asegurarse de que `npm test` y `npm run build` estén definidos.
 
-## Development Workflow
+## Flujo de desarrollo
 
-1. Branch off `main` for all changes
-2. Open a pull request targeting `main`
-3. CI must pass before merging
-4. Use descriptive branch names: `feature/`, `fix/`, `chore/` prefixes
+1. Crear rama desde `main` para todos los cambios
+2. Abrir un pull request apuntando a `main`
+3. La CI debe pasar antes de fusionar
+4. Usar nombres de rama descriptivos con prefijos: `feature/`, `fix/`, `chore/`
 
-## Commit Messages
+## Mensajes de commit
 
-Use short imperative sentences in the present tense:
+Usar frases imperativas cortas en tiempo presente:
 - `Add user authentication module`
 - `Fix null check in token validation`
 - `Update CI to Node 20`
 
-## Environment Variables
+## Variables de entorno
 
-`.env` files are gitignored. Use `.env.example` to document required variables without values. Never commit secrets.
+Los archivos `.env` están ignorados por git. Usar `.env.example` para documentar las variables requeridas sin sus valores. Nunca hacer commit de secretos.
 
-## Adding package.json
+## Agregar package.json
 
-When initializing `package.json`, include at minimum:
+Al inicializar `package.json`, incluir como mínimo:
 
 ```json
 {
@@ -73,20 +73,20 @@ When initializing `package.json`, include at minimum:
 }
 ```
 
-Both scripts are referenced by CI. The build step is optional (`--if-present`), but `npm test` must not exit non-zero unless tests genuinely fail.
+Ambos scripts son referenciados por la CI. El paso de build es opcional (`--if-present`), pero `npm test` no debe salir con código distinto de cero a menos que las pruebas genuinamente fallen.
 
-## Testing
+## Pruebas
 
-No test framework is chosen yet. When adding one, prefer **Jest** for Node.js projects. Place tests alongside source files or in a `tests/` directory. Aim for meaningful coverage on business logic.
+Aún no se ha elegido un framework de pruebas. Al agregar uno, preferir **Jest** para proyectos Node.js. Colocar las pruebas junto a los archivos fuente o en un directorio `tests/`. Apuntar a una cobertura significativa sobre la lógica de negocio.
 
-## Code Style
+## Estilo de código
 
-No linter is configured yet. When adding one, use **ESLint** with a standard config. Formatting via **Prettier** is recommended. Add both to the CI workflow once configured.
+Aún no hay linter configurado. Al agregar uno, usar **ESLint** con una configuración estándar. Se recomienda formatear con **Prettier**. Agregar ambos al flujo de CI una vez configurados.
 
-## Notes for AI Assistants
+## Notas para asistentes de IA
 
-- This repo is nascent — avoid assuming files exist before checking
-- Prefer `npm` for all package operations
-- Do not push directly to `main`; always use a feature branch and PR
-- Keep commits focused; one logical change per commit
-- If `package.json` does not exist, do not run `npm` commands that require it
+- Este repositorio es incipiente — evitar asumir que los archivos existen sin verificarlo antes
+- Preferir `npm` para todas las operaciones de paquetes
+- No hacer push directamente a `main`; siempre usar una rama de trabajo y un PR
+- Mantener los commits enfocados; un cambio lógico por commit
+- Si `package.json` no existe, no ejecutar comandos `npm` que lo requieran
